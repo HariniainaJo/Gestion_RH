@@ -52,8 +52,8 @@
                     <tr>
                         <td style="font-weight: 600;">{{ paye.employe.nom }} {{ paye.employe.prenom }}</td>
                         <td>{{ paye.salaireBrut }} Ar</td>
-                        <td style="color: #10b981;">+{{ paye.totalPrime }} Ar</td>
-                        <td style="color: #ef4444;">-{{ paye.retenue }} Ar</td>
+                        <td style="color: var(--green);">+{{ paye.totalPrime }} Ar</td>
+                        <td style="color: var(--red);">-{{ paye.retenue }} Ar</td>
                         <td style="font-weight: 700;">{{ paye.salaireNet }} Ar</td>
                         <td>{{ paye.datePaiement|date('d/m/Y') }}</td>
                         <td>

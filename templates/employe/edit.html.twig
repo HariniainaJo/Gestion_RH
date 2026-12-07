@@ -10,7 +10,7 @@
         
         <form method="post" action="{{ path('app_employe_delete', {'id': employe.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet employé ?');">
             <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ employe.id) }}">
-            <button class="btn" style="background: #fee2e2; color: #991b1b; padding: 0.6rem 1rem; font-size: 0.875rem;">
+            <button class="btn" style="background: var(--red-soft); color: var(--red-dark); padding: 0.6rem 1rem; font-size: 0.875rem;">
                 <i class="fas fa-trash-alt" style="margin-right: 8px;"></i> Supprimer
             </button>
         </form>

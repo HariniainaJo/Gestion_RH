@@ -5,9 +5,9 @@
 
 {% block body %}
 <div style="max-width: 600px; margin: 0 auto;">
-    <div class="card" style="border: 1px solid var(--primary); background: linear-gradient(to bottom, #ffffff, #f8fafc);">
+    <div class="card" style="border: 1px solid var(--primary); background: linear-gradient(to bottom, var(--surface), var(--well));">
         <div style="text-align: center; margin-bottom: 2rem;">
-            <div style="width: 80px; height: 80px; background: #dcfce7; color: #166534; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 1.5rem;">
+            <div style="width: 80px; height: 80px; background: var(--green-soft); color: var(--green-dark); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 1.5rem;">
                 <i class="fas fa-id-card-clip"></i>
             </div>
             <h3 style="font-weight: 700; margin-bottom: 0.5rem;">Confirmation d'Embauche</h3>
@@ -28,8 +28,8 @@
                 <input type="date" id="dateEmbauche" name="dateEmbauche" class="form-input" value="{{ "now"|date("Y-m-d") }}" required>
             </div>
 
-            <div style="padding: 1rem; background: #eff6ff; border-radius: 12px; border: 1px dashed #3b82f6; margin: 1rem 0;">
-                <p style="font-size: 0.875rem; color: #1e3a8a; margin: 0; line-height: 1.5;">
+            <div style="padding: 1rem; background: var(--blue-soft); border-radius: 12px; border: 1px dashed var(--blue); margin: 1rem 0;">
+                <p style="font-size: 0.875rem; color: var(--blue-dark); margin: 0; line-height: 1.5;">
                     <i class="fas fa-info-circle"></i> En validant, les informations personnelles, le contact et le CV seront automatiquement transférés vers sa nouvelle fiche employé.
                 </p>
             </div>

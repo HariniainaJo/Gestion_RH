@@ -33,7 +33,7 @@
                             </a>
                             <form method="post" action="{{ path('app_irsa_delete', {'id': tranche.id}) }}" style="display: inline-block;" onsubmit="return confirm('Supprimer cette tranche IRSA ?');">
                                 <input type="hidden" name="_token" value="{{ csrf_token('delete_irsa_' ~ tranche.id) }}">
-                                <button class="btn" style="background: #f56565; color: white; padding: 0.4rem; border-radius: 6px;">
+                                <button class="btn" style="background: var(--red); color: white; padding: 0.4rem; border-radius: 6px;">
                                     <i class="fas fa-trash-alt fa-xs"></i>
                                 </button>
                             </form>

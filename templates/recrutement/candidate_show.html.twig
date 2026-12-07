@@ -6,7 +6,7 @@
 {% block body %}
 <div style="max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 2rem;">
     <!-- Header with Back Button and Status -->
-    <div style="display: flex; justify-content: space-between; align-items: center; background: white; padding: 1.5rem; border-radius: 20px; border: 1px solid var(--border-color);">
+    <div style="display: flex; justify-content: space-between; align-items: center; background: var(--surface); padding: 1.5rem; border-radius: 20px; border: 1px solid var(--border-color);">
         <div style="display: flex; align-items: center; gap: 1rem;">
             <a href="{{ path('app_recrutement_show', {'id': candidat.recrutement.id}) }}" class="btn" style="background: var(--bg-main); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 12px;">
                 <i class="fas fa-arrow-left"></i>
@@ -63,7 +63,7 @@
                 
                 <div style="background: var(--bg-main); padding: 1.5rem; border-radius: 12px; display: flex; align-items: center; justify-content: space-between;">
                     <div style="display: flex; align-items: center; gap: 1rem;">
-                        <div style="width: 48px; height: 48px; background: white; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #ef4444; font-size: 1.25rem; box-shadow: var(--shadow-sm);">
+                        <div style="width: 48px; height: 48px; background: var(--surface); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--red); font-size: 1.25rem; box-shadow: var(--shadow-sm);">
                             <i class="fas fa-file-pdf"></i>
                         </div>
                         <div>
@@ -79,8 +79,8 @@
 
             <!-- Hiring Action Card -->
             {% if candidat.statut == 'Accepté' %}
-            <div class="card" style="background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border: 1px solid #c7d2fe;">
-                <h4 style="font-weight: 700; margin-bottom: 1rem; color: #3730a3; display: flex; align-items: center; gap: 0.5rem;">
+            <div class="card" style="background: linear-gradient(135deg, var(--indigo-soft) 0%, var(--indigo-soft) 100%); border: 1px solid var(--indigo-line);">
+                <h4 style="font-weight: 700; margin-bottom: 1rem; color: var(--indigo-dark); display: flex; align-items: center; gap: 0.5rem;">
                     <i class="fas fa-briefcase"></i> Validation Finale
                 </h4>
                 <p style="font-size: 0.875rem; color: var(--green-dark); margin-bottom: 1.5rem;">
@@ -98,23 +98,23 @@
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
                     <form action="{{ path('app_candidat_status', {'id': candidat.id, 'status': 'Présélectionné'}) }}" method="post" data-turbo="false" style="{{ candidat.statut == 'Présélectionné' ? 'display:none' : '' }}">
                         <input type="hidden" name="_token" value="{{ csrf_token('change-status' ~ candidat.id) }}">
-                        <button type="submit" class="btn" style="width: 100%; background: #e0f2fe; color: #0369a1;">Présélectionner</button>
+                        <button type="submit" class="btn" style="width: 100%; background: var(--blue-soft); color: var(--blue-dark);">Présélectionner</button>
                     </form>
                     <form action="{{ path('app_candidat_status', {'id': candidat.id, 'status': 'Accepté'}) }}" method="post" data-turbo="false">
                         <input type="hidden" name="_token" value="{{ csrf_token('change-status' ~ candidat.id) }}">
-                        <button type="submit" class="btn" style="width: 100%; background: #dcfce7; color: #166534;">Accepter le dossier</button>
+                        <button type="submit" class="btn" style="width: 100%; background: var(--green-soft); color: var(--green-dark);">Accepter le dossier</button>
                     </form>
                     <form action="{{ path('app_candidat_status', {'id': candidat.id, 'status': 'Refusé'}) }}" method="post" data-turbo="false">
                         <input type="hidden" name="_token" value="{{ csrf_token('change-status' ~ candidat.id) }}">
-                        <button type="submit" class="btn" style="width: 100%; background: #fee2e2; color: #991b1b;">Refuser le dossier</button>
+                        <button type="submit" class="btn" style="width: 100%; background: var(--red-soft); color: var(--red-dark);">Refuser le dossier</button>
                     </form>
                 </div>
             </div>
             {% endif %}
             
             {% if candidat.statut == 'Embauché' %}
-            <div class="card" style="background: #f0fdf4; border: 1px solid #bbf7d0;">
-                <div style="display: flex; align-items: center; gap: 1rem; color: #166534;">
+            <div class="card" style="background: var(--green-soft); border: 1px solid var(--green-dark);">
+                <div style="display: flex; align-items: center; gap: 1rem; color: var(--green-dark);">
                     <i class="fas fa-check-circle" style="font-size: 1.5rem;"></i>
                     <div style="font-weight: 700;">Ce candidat a été officiellement embauché.</div>
                 </div>
@@ -126,14 +126,14 @@
 
 <!-- Modal logic reproduced for direct candidate view -->
 <div id="previewModal" style="display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,0.5); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 2rem;">
-    <div style="background: white; border-radius: 20px; width: 100%; max-width: 950px; height: 90vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);">
-        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 1.5rem; border-bottom: 1px solid #f1f5f9;">
-            <h3 id="modalTitle" style="font-weight: 700; margin: 0;">Aperçu du CV</h3>
-            <button type="button" onclick="closeModal()" style="background: #f1f5f9; border: none; padding: 0.5rem; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; color: #64748b;">
+    <div style="background: var(--surface); border-radius: 20px; width: 100%; max-width: 950px; height: 90vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.4);">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--line);">
+            <h3 id="modalTitle" style="font-weight: 700; margin: 0; color: var(--ink);">Aperçu du CV</h3>
+            <button type="button" onclick="closeModal()" style="background: var(--well); border: none; padding: 0.5rem; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; color: var(--muted);">
                 <i class="fas fa-times"></i>
             </button>
         </div>
-        <div id="modalContent" style="flex: 1; overflow: hidden; display: flex; justify-content: center; background: #f8fafc; position: relative;"></div>
+        <div id="modalContent" style="flex: 1; overflow: hidden; display: flex; justify-content: center; background: var(--well); position: relative;"></div>
     </div>
 </div>
 

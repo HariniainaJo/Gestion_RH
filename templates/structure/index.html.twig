@@ -24,7 +24,7 @@
                 <li style="padding: 0.75rem; background: var(--bg-main); border-radius: 12px; margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center;">
                     <span style="font-weight: 600;">{{ dir.nomDirection }}</span>
                     <div style="display: flex; gap: 0.5rem; align-items: center;">
-                        <span class="badge" style="background: white;">{{ dir.services|length }} serv.</span>
+                        <span class="badge" style="background: var(--well); color: var(--muted);">{{ dir.services|length }} serv.</span>
                         <a href="{{ path('app_direction_edit', {'id': dir.id}) }}" style="color: var(--text-muted);"><i class="fas fa-edit"></i></a>
                     </div>
                 </li>

@@ -31,7 +31,7 @@
                     <div style="position: relative;">
                         <input type="text" id="employee-search" placeholder="Rechercher nom/matricule..." style="padding: 0.5rem; border: 1px solid var(--border-color); border-radius: 8px; width: 250px;">
                         <input type="hidden" name="employe_id" id="selected-employee-id" required>
-                        <div id="search-results" style="position: absolute; top: 100%; left: 0; right: 0; background: white; border: 1px solid var(--border-color); border-radius: 8px; margin-top: 4px; display: none; z-index: 10; max-height: 200px; overflow-y: auto; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);"></div>
+                        <div id="search-results" style="position: absolute; top: 100%; left: 0; right: 0; background: var(--surface); border: 1px solid var(--border-color); border-radius: 8px; margin-top: 4px; display: none; z-index: 10; max-height: 200px; overflow-y: auto; box-shadow: var(--shadow);"></div>
                     </div>
                     <button type="submit" class="btn btn-primary" style="padding: 0.5rem 1rem;">Ajouter</button>
                 </form>
@@ -55,7 +55,7 @@
                             <td style="font-size: 0.875rem;">{{ employe.contact }}</td>
                             <td>
                                 <form action="{{ path('app_navette_remove_employe', {'id': navette.id, 'employeId': employe.id}) }}" method="post" onsubmit="return confirm('Retirer cet employé de la navette ?');">
-                                    <button type="submit" class="btn" style="color: #ef4444; background: #fee2e2; padding: 0.4rem 0.8rem; border-radius: 6px;">
+                                    <button type="submit" class="btn" style="color: var(--red-dark); background: var(--red-soft); padding: 0.4rem 0.8rem; border-radius: 6px;">
                                         <i class="fas fa-trash-alt"></i>
                                     </button>
                                 </form>

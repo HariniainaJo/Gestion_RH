@@ -26,8 +26,8 @@
                     <tr>
                         <td style="font-weight: 600;">{{ item.employe.nom }} {{ item.employe.prenom }}</td>
                         <td>{{ item.salaire|number_format(0, ',', ' ') }} Ar</td>
-                        <td style="color: #10b981;">+ {{ item.primes|number_format(0, ',', ' ') }} Ar</td>
-                        <td style="color: #ef4444;">- {{ item.avances|number_format(0, ',', ' ') }} Ar</td>
+                        <td style="color: var(--green);">+ {{ item.primes|number_format(0, ',', ' ') }} Ar</td>
+                        <td style="color: var(--red);">- {{ item.avances|number_format(0, ',', ' ') }} Ar</td>
                         <td style="font-weight: 700;">{{ (item.salaire + item.primes - item.avances)|number_format(0, ',', ' ') }} Ar</td>
                     </tr>
                 {% else %}

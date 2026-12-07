@@ -8,7 +8,7 @@
         
         <form method="post" action="{{ path('app_stagiaire_delete', {'id': stagiaire.id}) }}" onsubmit="return confirm('Supprimer ce stagiaire ?');">
             <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ stagiaire.id) }}">
-            <button class="btn" style="background: #fee2e2; color: #991b1b; padding: 0.5rem 1rem;">
+            <button class="btn" style="background: var(--red-soft); color: var(--red-dark); padding: 0.5rem 1rem;">
                 <i class="fas fa-trash-alt"></i>
             </button>
         </form>

@@ -111,7 +111,7 @@
                             </td>
                             <td>
                                 <div style="display: flex; gap: 0.25rem; align-items: center;">
-                                    <a href="{{ path('app_candidat_show_detail', {'id': cand.id}) }}" class="btn" style="background: #f1f5f9; color: #475569; padding: 0.4rem; border-radius: 6px;" title="Détails du profil">
+                                    <a href="{{ path('app_candidat_show_detail', {'id': cand.id}) }}" class="btn" style="background: var(--well); color: var(--muted); padding: 0.4rem; border-radius: 6px;" title="Détails du profil">
                                         <i class="fas fa-eye fa-xs"></i>
                                     </a>
                                     
@@ -122,23 +122,23 @@
                                     {% endif %}
 
                                     {% if cand.statut == 'En attente' or cand.statut == 'Présélectionné' %}
-                                        <div style="width: 1px; height: 20px; background: #e2e8f0; margin: 0 0.25rem;"></div>
+                                        <div style="width: 1px; height: 20px; background: var(--line); margin: 0 0.25rem;"></div>
 
                                         <form action="{{ path('app_candidat_status', {'id': cand.id, 'status': 'Présélectionné'}) }}" method="post" data-turbo="false" style="display: {{ cand.statut == 'Présélectionné' ? 'none' : 'inline' }};">
                                             <input type="hidden" name="_token" value="{{ csrf_token('change-status' ~ cand.id) }}">
-                                            <button type="submit" class="btn" style="background: #f0f9ff; color: #0369a1; padding: 0.4rem; border-radius: 6px;" title="Présélectionner">
+                                            <button type="submit" class="btn" style="background: var(--blue-soft); color: var(--blue-dark); padding: 0.4rem; border-radius: 6px;" title="Présélectionner">
                                                 <i class="fas fa-clipboard-list fa-xs"></i>
                                             </button>
                                         </form>
                                         <form action="{{ path('app_candidat_status', {'id': cand.id, 'status': 'Accepté'}) }}" method="post" data-turbo="false" style="display: inline;">
                                             <input type="hidden" name="_token" value="{{ csrf_token('change-status' ~ cand.id) }}">
-                                            <button type="submit" class="btn" style="background: #f0fdf4; color: #166534; padding: 0.4rem; border-radius: 6px;" title="Accepter">
+                                            <button type="submit" class="btn" style="background: var(--green-soft); color: var(--green-dark); padding: 0.4rem; border-radius: 6px;" title="Accepter">
                                                 <i class="fas fa-check fa-xs"></i>
                                             </button>
                                         </form>
                                         <form action="{{ path('app_candidat_status', {'id': cand.id, 'status': 'Refusé'}) }}" method="post" data-turbo="false" style="display: inline;">
                                             <input type="hidden" name="_token" value="{{ csrf_token('change-status' ~ cand.id) }}">
-                                            <button type="submit" class="btn" style="background: #fef2f2; color: #991b1b; padding: 0.4rem; border-radius: 6px;" title="Refuser">
+                                            <button type="submit" class="btn" style="background: var(--red-soft); color: var(--red-dark); padding: 0.4rem; border-radius: 6px;" title="Refuser">
                                                 <i class="fas fa-times fa-xs"></i>
                                             </button>
                                         </form>
@@ -164,14 +164,14 @@
 
 <!-- Modal Structure for CV Preview -->
 <div id="previewModal" style="display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,0.5); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 2rem;">
-    <div style="background: white; border-radius: 20px; width: 100%; max-width: 950px; height: 90vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.3);">
-        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 1.5rem; border-bottom: 1px solid #f1f5f9;">
-            <h3 id="modalTitle" style="font-weight: 700; margin: 0;">Aperçu du CV</h3>
-            <button type="button" onclick="closeModal()" style="background: #f1f5f9; border: none; padding: 0.5rem; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; color: #64748b; display: flex; align-items: center; justify-content: center;">
+    <div style="background: var(--surface); border-radius: 20px; width: 100%; max-width: 950px; height: 90vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.4); border: 1px solid var(--glass-brd);">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--line);">
+            <h3 id="modalTitle" style="font-weight: 700; margin: 0; color: var(--ink);">Aperçu du CV</h3>
+            <button type="button" onclick="closeModal()" style="background: var(--well); border: none; padding: 0.5rem; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; color: var(--muted); display: flex; align-items: center; justify-content: center;">
                 <i class="fas fa-times"></i>
             </button>
         </div>
-        <div id="modalContent" style="flex: 1; overflow: hidden; display: flex; justify-content: center; background: #f8fafc; position: relative;">
+        <div id="modalContent" style="flex: 1; overflow: hidden; display: flex; justify-content: center; background: var(--well); position: relative;">
             <!-- Content loaded via JS -->
         </div>
     </div>

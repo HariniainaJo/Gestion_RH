@@ -6,7 +6,7 @@
 {% block body %}
 <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 2rem;">
     <div class="card" style="text-align: center;">
-        <div style="width: 120px; height: 120px; background: #f1f5f9; border-radius: 24px; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: var(--text-muted); font-weight: 700; overflow: hidden; border: 4px solid white; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);">
+        <div style="width: 120px; height: 120px; background: var(--well); border-radius: 24px; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: var(--text-muted); font-weight: 700; overflow: hidden; border: 4px solid var(--surface); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);">
             {% if employe.photoProfil and not (employe.photoProfil matches '/\\.pdf$/i') %}
                 <img src="{{ asset('uploads/' ~ employe.photoProfil) }}" alt="" style="width: 100%; height: 100%; object-fit: cover;">
             {% else %}
@@ -76,8 +76,8 @@
                         </div>
                         <div style="display: flex; gap: 0.5rem;">
                             {% if employe.photoCin %}
-                                <button onclick="openModal('{{ asset('uploads/' ~ employe.photoCin) }}', 'image')" class="btn" style="padding: 0.4rem; background: white; border-radius: 8px;" title="Aperçu"><i class="fas fa-search-plus fa-xs"></i></button>
-                                <a href="{{ asset('uploads/' ~ employe.photoCin) }}" target="_blank" data-turbo="false" class="btn" style="padding: 0.4rem; background: white; border-radius: 8px;" title="Télécharger"><i class="fas fa-download fa-xs"></i></a>
+                                <button onclick="openModal('{{ asset('uploads/' ~ employe.photoCin) }}', 'image')" class="btn" style="padding: 0.4rem; background: var(--surface); border-radius: 8px;" title="Aperçu"><i class="fas fa-search-plus fa-xs"></i></button>
+                                <a href="{{ asset('uploads/' ~ employe.photoCin) }}" target="_blank" data-turbo="false" class="btn" style="padding: 0.4rem; background: var(--surface); border-radius: 8px;" title="Télécharger"><i class="fas fa-download fa-xs"></i></a>
                             {% endif %}
                         </div>
                     </div>
@@ -87,7 +87,7 @@
                 <div style="padding: 1rem; background: var(--bg-main); border-radius: 12px;">
                     <div style="display: flex; align-items: center; justify-content: space-between;">
                         <div style="display: flex; align-items: center; gap: 12px;">
-                            <i class="fas fa-file-pdf fa-lg" style="color: #ef4444;"></i>
+                            <i class="fas fa-file-pdf fa-lg" style="color: var(--red);"></i>
                             <div>
                                 <div style="font-size: 0.875rem; font-weight: 600;">CV / Resume</div>
                                 <div style="font-size: 0.75rem; color: var(--text-muted);">{{ employe.cvFichier ? 'Document PDF' : 'Non fourni' }}</div>
@@ -95,8 +95,8 @@
                         </div>
                         <div style="display: flex; gap: 0.5rem;">
                             {% if employe.cvFichier %}
-                                <button onclick="openModal('{{ asset('uploads/' ~ employe.cvFichier) }}', 'pdf')" class="btn" style="padding: 0.4rem; background: white; border-radius: 8px;" title="Aperçu"><i class="fas fa-search-plus fa-xs"></i></button>
-                                <a href="{{ asset('uploads/' ~ employe.cvFichier) }}" target="_blank" data-turbo="false" class="btn" style="padding: 0.4rem; background: white; border-radius: 8px;" title="Télécharger"><i class="fas fa-download fa-xs"></i></a>
+                                <button onclick="openModal('{{ asset('uploads/' ~ employe.cvFichier) }}', 'pdf')" class="btn" style="padding: 0.4rem; background: var(--surface); border-radius: 8px;" title="Aperçu"><i class="fas fa-search-plus fa-xs"></i></button>
+                                <a href="{{ asset('uploads/' ~ employe.cvFichier) }}" target="_blank" data-turbo="false" class="btn" style="padding: 0.4rem; background: var(--surface); border-radius: 8px;" title="Télécharger"><i class="fas fa-download fa-xs"></i></a>
                             {% endif %}
                         </div>
                     </div>
@@ -108,14 +108,14 @@
 
 <!-- Modal Structure -->
 <div id="previewModal" style="display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,0.5); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 2rem;">
-    <div style="background: white; border-radius: 20px; width: 100%; max-width: 950px; height: 90vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.3);">
-        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 1.5rem; border-bottom: 1px solid #f1f5f9;">
-            <h3 id="modalTitle" style="font-weight: 700; margin: 0;">Aperçu du document</h3>
-            <button onclick="closeModal()" style="background: #f1f5f9; border: none; padding: 0.5rem; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; color: #64748b; display: flex; align-items: center; justify-content: center;">
+    <div style="background: var(--surface); border-radius: 20px; width: 100%; max-width: 950px; height: 90vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.4); border: 1px solid var(--glass-brd);">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--line);">
+            <h3 id="modalTitle" style="font-weight: 700; margin: 0; color: var(--ink);">Aperçu du document</h3>
+            <button onclick="closeModal()" style="background: var(--well); border: none; padding: 0.5rem; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; color: var(--muted); display: flex; align-items: center; justify-content: center;">
                 <i class="fas fa-times"></i>
             </button>
         </div>
-        <div id="modalContent" style="flex: 1; overflow: hidden; display: flex; justify-content: center; background: #f8fafc; position: relative;">
+        <div id="modalContent" style="flex: 1; overflow: hidden; display: flex; justify-content: center; background: var(--well); position: relative;">
             <!-- Content loaded via JS -->
         </div>
     </div>
@@ -140,7 +140,7 @@
             content.innerHTML = `
                 <object data="${url}" type="application/pdf" width="100%" height="100%">
                     <div style="text-align: center; padding: 3rem;">
-                        <i class="fas fa-file-pdf fa-4x" style="color: #ef4444; margin-bottom: 1rem;"></i>
+                        <i class="fas fa-file-pdf fa-4x" style="color: var(--red); margin-bottom: 1rem;"></i>
                         <p>Votre navigateur ne peut pas afficher l'aperçu PDF directement.</p>
                         <a href="${url}" target="_blank" class="btn btn-primary" style="display: inline-block; margin-top: 1rem;">Ouvrir le fichier manuellement</a>
                     </div>
