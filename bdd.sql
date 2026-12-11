@@ -385,7 +385,7 @@ CREATE TABLE candidat (
 --  body LONGTEXT NOT NULL,
 --  headers LONGTEXT NOT NULL,
 --  queue_name VARCHAR(190) NOT NULL,
---  created_at DATETIME NOT NULL,
+--  cre ated_at DATETIME NOT NULL,
 --  available_at DATETIME NOT NULL,
 --  delivered_at DATETIME DEFAULT NULL,
 --  PRIMARY KEY(id)
