@@ -2,9 +2,12 @@
 
 namespace App\Twig;
 
+use App\Entity\Utilisateur;
 use App\Repository\AvanceSalaireRepository;
 use App\Repository\CongeRepository;
+use App\Repository\NotificationRepository;
 use App\Repository\PresenceRhRepository;
+use Symfony\Bundle\SecurityBundle\Security;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 
@@ -14,6 +17,8 @@ class NotificationExtension extends AbstractExtension
         private CongeRepository $congeRepo,
         private AvanceSalaireRepository $avanceRepo,
         private PresenceRhRepository $presenceRepo,
+        private NotificationRepository $notificationRepo,
+        private Security $security,
     ) {
     }
 
@@ -26,6 +31,26 @@ class NotificationExtension extends AbstractExtension
 
     public function getNotifications(): array
     {
+        $user = $this->security->getUser();
+
+        if (!$this->security->isGranted('ROLE_ADMIN')) {
+            if (!$user instanceof Utilisateur) {
+                return ['items' => [], 'count' => 0];
+            }
+
+            $items = array_map(fn ($n) => [
+                'type' => $n->getType(),
+                'text' => $n->getMessage(),
+                'time' => $this->relativeTime($n->getDateCreation()),
+                'lu' => $n->isLu(),
+            ], $this->notificationRepo->findRecentForUser($user, 6));
+
+            return [
+                'items' => $items,
+                'count' => $this->notificationRepo->countUnreadForUser($user),
+            ];
+        }
+
         $items = [];
 
         foreach ($this->congeRepo->findBy(['statut' => 'EN_ATTENTE'], ['dateDemande' => 'DESC'], 3) as $conge) {

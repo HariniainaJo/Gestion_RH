@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+{% block title %}Paramètres RH{% endblock %}
+{% block page_title %}Paramètres{% endblock %}
+{% block body %}
+<div class="card" style="max-width: 500px; margin: 0 auto;">
+    <h3 style="margin-bottom: 2rem;">Paramètres des congés</h3>
+
+    {% if form_errors(form) %}
+        <div class="alert alert-danger" style="margin-bottom: 1rem;">
+            {{ form_errors(form) }}
+        </div>
+    {% endif %}
+
+    {{ form_start(form) }}
+        <div class="form-group">
+            {{ form_label(form.congeParMois) }}
+            {{ form_widget(form.congeParMois) }}
+            {{ form_errors(form.congeParMois) }}
+        </div>
+
+        <div style="margin-top: 2rem;">
+            <button class="btn btn-primary" style="width: auto;">Enregistrer</button>
+        </div>
+    {{ form_end(form) }}
+</div>
+{% endblock %}

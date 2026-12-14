@@ -31,11 +31,14 @@
             </div>
             
             <div style="margin-top: 2rem; display: flex; gap: 0.5rem;">
+                {% if is_granted('ROLE_ADMIN') %}
                 <a href="{{ path('app_groupe_edit', {'id': groupe.id}) }}" class="btn btn-primary" style="flex: 1;">Modifier</a>
+                {% endif %}
                 <a href="{{ path('app_groupe_index') }}" class="btn" style="background: var(--bg-main); flex: 1;">Retour</a>
             </div>
         </div>
 
+        {% if is_granted('ROLE_ADMIN') %}
         <div class="card">
             <h3 style="font-weight: 700; margin-bottom: 1.5rem;">Ajouter un membre</h3>
             <form action="{{ path('app_groupe_add_member', {'id': groupe.id}) }}" method="post">
@@ -54,6 +57,7 @@
                 </button>
             </form>
         </div>
+        {% endif %}
     </div>
 
     <!-- Main: Members List -->
@@ -84,11 +88,13 @@
                             </td>
                             <td>{{ member.poste.libelle }}</td>
                             <td>
+                                {% if is_granted('ROLE_ADMIN') %}
                                 <form action="{{ path('app_groupe_remove_member', {'id': groupe.id, 'employe_id': member.id}) }}" method="post" onsubmit="return confirm('Retirer ce membre du groupe ?');">
                                     <button type="submit" class="btn" style="background: var(--red-soft); color: var(--red-dark); padding: 0.4rem; border-radius: 6px;">
                                         <i class="fas fa-user-minus fa-xs"></i>
                                     </button>
                                 </form>
+                                {% endif %}
                             </td>
                         </tr>
                     {% else %}

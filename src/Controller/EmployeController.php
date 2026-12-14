@@ -26,6 +26,7 @@ class EmployeController extends AbstractController
     }
 
     #[Route('/export', name: 'app_employe_export', methods: ['GET'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function export(EmployeRepository $employeRepo): Response
     {
         $employes = $employeRepo->findAll();
@@ -51,6 +52,7 @@ class EmployeController extends AbstractController
     }
 
     #[Route('/import', name: 'app_employe_import', methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function import(Request $request, EntityManagerInterface $em, \App\Repository\PosteRepository $posteRepo, \App\Service\FileUploader $fileUploader): Response
     {
         if ($request->isMethod('POST')) {
@@ -136,6 +138,7 @@ class EmployeController extends AbstractController
 
 
     #[Route('/new', name: 'app_employe_new', methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function new(Request $request, EntityManagerInterface $entityManager, \App\Service\FileUploader $fileUploader): Response
     {
         $employe = new Employe();
@@ -174,6 +177,7 @@ class EmployeController extends AbstractController
     }
 
     #[Route('/{id}', name: 'app_employe_show', methods: ['GET'])]
+    #[IsGranted('EMPLOYE_VIEW', 'employe')]
     public function show(Employe $employe): Response
     {
         return $this->render('employe/show.html.twig', [
@@ -182,6 +186,7 @@ class EmployeController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'app_employe_edit', methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function edit(Request $request, Employe $employe, EntityManagerInterface $entityManager, \App\Service\FileUploader $fileUploader): Response
     {
         $form = $this->createForm(\App\Form\EmployeType::class, $employe);
@@ -219,6 +224,7 @@ class EmployeController extends AbstractController
 
 
     #[Route('/{id}/delete', name: 'app_employe_delete', methods: ['POST'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function delete(Request $request, Employe $employe, EntityManagerInterface $entityManager): Response
     {
         if ($this->isCsrfTokenValid('delete'.$employe->getId(), $request->getPayload()->getString('_token'))) {

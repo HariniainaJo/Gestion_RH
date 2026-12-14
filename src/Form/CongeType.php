@@ -16,12 +16,19 @@ class CongeType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
+        $employeOptions = [
+            'class' => Employe::class,
+            'choice_label' => 'nom',
+            'attr' => ['class' => 'form-input']
+        ];
+
+        if ($options['locked_employe'] !== null) {
+            $employeOptions['choices'] = [$options['locked_employe']];
+            $employeOptions['disabled'] = true;
+        }
+
         $builder
-            ->add('employe', EntityType::class, [
-                'class' => Employe::class,
-                'choice_label' => 'nom',
-                'attr' => ['class' => 'form-input']
-            ])
+            ->add('employe', EntityType::class, $employeOptions)
             ->add('dateDebut', DateType::class, [
                 'widget' => 'single_text',
                 'format' => 'yyyy-MM-dd',
@@ -45,6 +52,8 @@ class CongeType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => Conge::class,
+            'locked_employe' => null,
         ]);
+        $resolver->setAllowedTypes('locked_employe', [Employe::class, 'null']);
     }
 }

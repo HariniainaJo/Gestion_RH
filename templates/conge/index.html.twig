@@ -66,7 +66,7 @@
                             </span>
                         </td>
                         <td>
-                            {% if conge.statut == 'EN_ATTENTE' %}
+                            {% if is_granted('ROLE_ADMIN') and conge.statut == 'EN_ATTENTE' %}
                             <div style="display: flex; gap: 0.5rem;">
                                 <a href="{{ path('app_conge_edit', {'id': conge.id}) }}" class="btn" style="background: var(--bg-main); padding: 0.5rem; width: 32px; height: 32px; border-radius: 8px; color: var(--blue);">
                                     <i class="fas fa-edit" style="font-size: 0.75rem;"></i>
@@ -82,6 +82,8 @@
                                     </button>
                                 </form>
                             </div>
+                            {% elseif conge.statut == 'EN_ATTENTE' %}
+                                <span style="font-size: 0.75rem; color: var(--text-muted);">En attente de validation</span>
                             {% else %}
                                 <span style="font-size: 0.75rem; color: var(--text-muted);">
                                     Traité le {{ conge.dateValidation|date('d/m/Y') }}

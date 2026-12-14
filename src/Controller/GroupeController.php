@@ -10,8 +10,10 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/groupes')]
+#[IsGranted('ROLE_USER')]
 class GroupeController extends AbstractController
 {
     #[Route('/', name: 'app_groupe_index', methods: ['GET'])]
@@ -23,6 +25,7 @@ class GroupeController extends AbstractController
     }
 
     #[Route('/new', name: 'app_groupe_new', methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
         $groupe = new Groupe();
@@ -42,6 +45,7 @@ class GroupeController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'app_groupe_edit', methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function edit(Request $request, Groupe $groupe, EntityManagerInterface $entityManager): Response
     {
         $form = $this->createForm(GroupeType::class, $groupe);
@@ -68,6 +72,7 @@ class GroupeController extends AbstractController
     }
 
     #[Route('/{id}/add-member', name: 'app_groupe_add_member', methods: ['POST'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function addMember(Request $request, Groupe $groupe, \App\Repository\EmployeRepository $employeRepo, EntityManagerInterface $entityManager): Response
     {
         $employeId = $request->request->get('employe_id');
@@ -83,6 +88,7 @@ class GroupeController extends AbstractController
     }
 
     #[Route('/{id}/remove-member/{employe_id}', name: 'app_groupe_remove_member', methods: ['POST'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function removeMember(Groupe $groupe, int $employe_id, \App\Repository\EmployeRepository $employeRepo, EntityManagerInterface $entityManager): Response
     {
         $employe = $employeRepo->find($employe_id);

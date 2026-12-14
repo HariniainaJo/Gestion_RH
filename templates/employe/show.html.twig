@@ -33,7 +33,9 @@
         </div>
 
         <div style="margin-top: 2rem; display: flex; gap: 0.5rem;">
+            {% if is_granted('ROLE_ADMIN') %}
             <a href="{{ path('app_employe_edit', {'id': employe.id}) }}" class="btn btn-primary" style="flex: 1;">Modifier</a>
+            {% endif %}
             <a href="{{ path('app_employe_index') }}" class="btn" style="background: var(--bg-main); flex: 1;">Retour</a>
         </div>
     </div>

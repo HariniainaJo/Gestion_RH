@@ -6,8 +6,10 @@ use App\Repository\NavetteRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/logistique')]
+#[IsGranted('ROLE_USER')]
 class LogistiqueController extends AbstractController
 {
     #[Route('/navettes', name: 'app_logistique_navettes')]
@@ -19,6 +21,7 @@ class LogistiqueController extends AbstractController
     }
 
     #[Route('/navette/new', name: 'app_navette_new', methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function newNavette(\Symfony\Component\HttpFoundation\Request $request, \Doctrine\ORM\EntityManagerInterface $entityManager): Response
     {
         $navette = new \App\Entity\Navette();
@@ -37,6 +40,7 @@ class LogistiqueController extends AbstractController
     }
 
     #[Route('/axe/new', name: 'app_axe_new', methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function newAxe(\Symfony\Component\HttpFoundation\Request $request, \Doctrine\ORM\EntityManagerInterface $entityManager): Response
     {
         $axe = new \App\Entity\AxeNavette();
@@ -54,6 +58,7 @@ class LogistiqueController extends AbstractController
         ]);
     }
     #[Route('/navette/{id}', name: 'app_navette_show', methods: ['GET'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function showNavette(\App\Entity\Navette $navette): Response
     {
         return $this->render('logistique/show_navette.html.twig', [
@@ -61,6 +66,7 @@ class LogistiqueController extends AbstractController
         ]);
     }
     #[Route('/navette/{id}/add-employe', name: 'app_navette_add_employe', methods: ['POST'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function addEmployeToNavette(\Symfony\Component\HttpFoundation\Request $request, \App\Entity\Navette $navette, \Doctrine\ORM\EntityManagerInterface $entityManager, \App\Repository\EmployeRepository $employeRepo): Response
     {
         $employeId = $request->request->get('employe_id');
@@ -82,6 +88,7 @@ class LogistiqueController extends AbstractController
     }
 
     #[Route('/navette/{id}/remove-employe/{employeId}', name: 'app_navette_remove_employe', methods: ['POST'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function removeEmployeFromNavette(\App\Entity\Navette $navette, int $employeId, \Doctrine\ORM\EntityManagerInterface $entityManager, \App\Repository\EmployeRepository $employeRepo): Response
     {
         $employe = $employeRepo->find($employeId);
@@ -96,6 +103,7 @@ class LogistiqueController extends AbstractController
     }
 
     #[Route('/api/search-employe', name: 'api_search_employe', methods: ['GET'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function searchEmploye(\Symfony\Component\HttpFoundation\Request $request, \App\Repository\EmployeRepository $employeRepo): \Symfony\Component\HttpFoundation\JsonResponse
     {
         $query = $request->query->get('q');

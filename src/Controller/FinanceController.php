@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\AvanceSalaire;
+use App\Entity\Notification;
 use App\Form\AvanceSalaireType;
 use App\Repository\AvanceSalaireRepository;
 use App\Repository\EmployeRepository;
@@ -14,11 +15,13 @@ use Symfony\Component\Form\FormError;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/finance')]
 class FinanceController extends AbstractController
 {
     #[Route('/bulletin/{id}', name: 'app_finance_bulletin')]
+    #[IsGranted('ROLE_ADMIN')]
     public function showBulletin(\App\Entity\Paye $paye, \Doctrine\ORM\EntityManagerInterface $entityManager): Response
     {
         $mois = $paye->getMois();
@@ -79,7 +82,7 @@ class FinanceController extends AbstractController
     }
 
     #[Route('/paie', name: 'app_finance_paie')]
-
+    #[IsGranted('ROLE_ADMIN')]
     public function paie(PayeRepository $payeRepository): Response
     {
         return $this->render('finance/paie.html.twig', [
@@ -88,6 +91,7 @@ class FinanceController extends AbstractController
     }
 
     #[Route('/paie/generate', name: 'app_finance_paie_gen', methods: ['POST'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function generatePaie(\App\Service\RhCalculationService $rhService, PayeRepository $payeRepository): Response
     {
         $mois = (int) date('m');
@@ -111,6 +115,7 @@ class FinanceController extends AbstractController
     }
 
     #[Route('/paie/preview', name: 'app_finance_paie_preview', methods: ['GET'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function previewPrime(\App\Repository\EmployeRepository $employeRepo, \App\Repository\PrimeRepository $primeRepo, \Doctrine\ORM\EntityManagerInterface $entityManager): Response
     {
         $mois = (int) date('m');
@@ -179,6 +184,7 @@ class FinanceController extends AbstractController
 
 
     #[Route('/performance', name: 'app_finance_perf', methods: ['GET'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function performance(KpiRepository $kpiRepository, PrimeRepository $primeRepository): Response
 
     {
@@ -189,16 +195,27 @@ class FinanceController extends AbstractController
     }
 
     #[Route('/kpi/new', name: 'app_kpi_new', methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function newKpi(\Symfony\Component\HttpFoundation\Request $request, \Doctrine\ORM\EntityManagerInterface $entityManager): Response
     {
         $kpi = new \App\Entity\Kpi();
         $form = $this->createForm(\App\Form\KpiType::class, $kpi);
         $form->handleRequest($request);
 
-        if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->persist($kpi);
-            $entityManager->flush();
-            return $this->redirectToRoute('app_finance_perf');
+        if ($form->isSubmitted()) {
+            if ($form->isValid() && (float) $kpi->getValeurMin() > (float) $kpi->getValeurMax()) {
+                $form->get('valeurMin')->addError(new FormError('La valeur minimale ne peut pas être supérieure à la valeur maximale.'));
+            }
+
+            if ($form->isValid()) {
+                $entityManager->persist($kpi);
+                $entityManager->flush();
+                return $this->redirectToRoute('app_finance_perf');
+            }
+
+            return $this->render('finance/new_kpi.html.twig', [
+                'form' => $form->createView(),
+            ], new Response(null, 422));
         }
 
         return $this->render('finance/new_kpi.html.twig', [
@@ -207,14 +224,26 @@ class FinanceController extends AbstractController
     }
 
     #[Route('/kpi/{id}/edit', name: 'app_kpi_edit', methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function editKpi(\Symfony\Component\HttpFoundation\Request $request, \App\Entity\Kpi $kpi, \Doctrine\ORM\EntityManagerInterface $entityManager): Response
     {
         $form = $this->createForm(\App\Form\KpiType::class, $kpi);
         $form->handleRequest($request);
 
-        if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->flush();
-            return $this->redirectToRoute('app_finance_perf');
+        if ($form->isSubmitted()) {
+            if ($form->isValid() && (float) $kpi->getValeurMin() > (float) $kpi->getValeurMax()) {
+                $form->get('valeurMin')->addError(new FormError('La valeur minimale ne peut pas être supérieure à la valeur maximale.'));
+            }
+
+            if ($form->isValid()) {
+                $entityManager->flush();
+                return $this->redirectToRoute('app_finance_perf');
+            }
+
+            return $this->render('finance/new_kpi.html.twig', [
+                'form' => $form->createView(),
+                'is_edit' => true
+            ], new Response(null, 422));
         }
 
         return $this->render('finance/new_kpi.html.twig', [
@@ -224,6 +253,7 @@ class FinanceController extends AbstractController
     }
 
     #[Route('/prime/new', name: 'app_prime_new', methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function newPrime(\Symfony\Component\HttpFoundation\Request $request, \Doctrine\ORM\EntityManagerInterface $entityManager): Response
     {
         $prime = new \App\Entity\Prime();
@@ -242,6 +272,7 @@ class FinanceController extends AbstractController
     }
 
     #[Route('/prime/{id}/edit', name: 'app_prime_edit', methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function editPrime(\Symfony\Component\HttpFoundation\Request $request, \App\Entity\Prime $prime, \Doctrine\ORM\EntityManagerInterface $entityManager): Response
     {
         $form = $this->createForm(\App\Form\PrimeType::class, $prime);
@@ -259,7 +290,7 @@ class FinanceController extends AbstractController
     }
 
     #[Route('/evaluation/new', name: 'app_finance_evaluation', methods: ['GET', 'POST'])]
-
+    #[IsGranted('ROLE_ADMIN')]
     public function evaluation(\Symfony\Component\HttpFoundation\Request $request, \Doctrine\ORM\EntityManagerInterface $entityManager, \App\Repository\EmployeRepository $employeRepo, KpiRepository $kpiRepo): Response
     {
         $mois = (int) date('m');
@@ -316,19 +347,41 @@ class FinanceController extends AbstractController
 
 
     #[Route('/avances', name: 'app_finance_avances')]
-    public function avanceIndex(AvanceSalaireRepository $avanceRepo): Response
+    #[IsGranted('ROLE_USER')]
+    public function avanceIndex(AvanceSalaireRepository $avanceRepo, EmployeRepository $employeRepo): Response
     {
+        if ($this->isGranted('ROLE_ADMIN')) {
+            $avances = $avanceRepo->findAll();
+        } else {
+            $employe = $employeRepo->findOneBy(['utilisateur' => $this->getUser()]);
+            $avances = $employe ? $avanceRepo->findBy(['employe' => $employe], ['dateDemande' => 'DESC']) : [];
+        }
+
         return $this->render('finance/avances.html.twig', [
-            'avances' => $avanceRepo->findAll(),
+            'avances' => $avances,
         ]);
     }
 
     #[Route('/avances/new', name: 'app_finance_avance_new', methods: ['GET', 'POST'])]
-    public function avanceNew(\Symfony\Component\HttpFoundation\Request $request, \Doctrine\ORM\EntityManagerInterface $entityManager): Response
+    #[IsGranted('ROLE_USER')]
+    public function avanceNew(\Symfony\Component\HttpFoundation\Request $request, \Doctrine\ORM\EntityManagerInterface $entityManager, EmployeRepository $employeRepo): Response
     {
         $avance = new AvanceSalaire();
-        $form = $this->createForm(AvanceSalaireType::class, $avance);
+        $lockedEmploye = null;
+
+        if (!$this->isGranted('ROLE_ADMIN')) {
+            $lockedEmploye = $employeRepo->findOneBy(['utilisateur' => $this->getUser()]);
+            if ($lockedEmploye) {
+                $avance->setEmploye($lockedEmploye);
+            }
+        }
+
+        $form = $this->createForm(AvanceSalaireType::class, $avance, ['locked_employe' => $lockedEmploye]);
         $form->handleRequest($request);
+
+        if ($form->isSubmitted() && !$this->isGranted('ROLE_ADMIN') && !$lockedEmploye) {
+            $form->addError(new FormError('Aucun employé n\'est associé à votre compte.'));
+        }
 
         if ($form->isSubmitted()) {
             if ($form->isValid()) {
@@ -383,10 +436,25 @@ class FinanceController extends AbstractController
     }
 
     #[Route('/avances/{id}/statut/{status}', name: 'app_finance_avance_statut', methods: ['POST'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function avanceStatut(AvanceSalaire $avance, string $status, \Doctrine\ORM\EntityManagerInterface $entityManager): Response
     {
         if (in_array($status, ['APPROUVE', 'REFUSE'])) {
             $avance->setStatut($status);
+
+            $utilisateur = $avance->getEmploye()?->getUtilisateur();
+            if ($utilisateur) {
+                $notification = new Notification();
+                $notification->setUtilisateur($utilisateur);
+                $notification->setType($status === 'APPROUVE' ? 'success' : 'danger');
+                $notification->setMessage(sprintf(
+                    'Votre demande d\'avance de %s Ar a été %s.',
+                    number_format((float) $avance->getMontant(), 0, ',', ' '),
+                    $status === 'APPROUVE' ? 'approuvée' : 'refusée'
+                ));
+                $entityManager->persist($notification);
+            }
+
             $entityManager->flush();
             $this->addFlash('success', 'Statut de l\'avance mis à jour.');
         }
@@ -394,6 +462,7 @@ class FinanceController extends AbstractController
         return $this->redirectToRoute('app_finance_avances');
     }
     #[Route('/avances/{id}/edit', name: 'app_finance_avance_edit', methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function editAvance(\Symfony\Component\HttpFoundation\Request $request, AvanceSalaire $avance, \Doctrine\ORM\EntityManagerInterface $entityManager): Response
     {
         $form = $this->createForm(AvanceSalaireType::class, $avance);

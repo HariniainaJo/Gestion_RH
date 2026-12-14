@@ -77,6 +77,10 @@
                         <i class="fas fa-calendar-day"></i>
                         <span class="nav-text">Planning</span>
                     </a>
+                    <a href="{{ path('app_finance_avances') }}" class="nav-link {{ app.request.attributes.get('_route') starts with 'app_finance_avance' ? 'active' : '' }}">
+                        <i class="fas fa-hand-holding-dollar"></i>
+                        <span class="nav-text">Avances</span>
+                    </a>
 
                     {% if is_granted('FINANCE_MANAGE') %}
                     <div class="nav-label">Finance</div>
@@ -88,22 +92,25 @@
                         <i class="fas fa-file-invoice-dollar"></i>
                         <span class="nav-text">Paie</span>
                     </a>
-                    <a href="{{ path('app_finance_avances') }}" class="nav-link {{ app.request.attributes.get('_route') starts with 'app_finance_avance' ? 'active' : '' }}">
-                        <i class="fas fa-hand-holding-dollar"></i>
-                        <span class="nav-text">Avances</span>
-                    </a>
                     <a href="{{ path('app_cotisation_index') }}" class="nav-link {{ app.request.attributes.get('_route') starts with 'app_cotisation' ? 'active' : '' }}">
                         <i class="fas fa-scale-balanced"></i>
                         <span class="nav-text">Cotisations</span>
                     </a>
                     {% endif %}
 
-                    {% if is_granted('LOGISTIQUE_MANAGE') %}
                     <div class="nav-sep"></div>
                     <div class="nav-label">Logistique</div>
                     <a href="{{ path('app_logistique_navettes') }}" class="nav-link {{ app.request.attributes.get('_route') == 'app_logistique_navettes' ? 'active' : '' }}">
                         <i class="fas fa-bus"></i>
                         <span class="nav-text">Navettes</span>
+                    </a>
+
+                    {% if is_granted('ROLE_ADMIN') %}
+                    <div class="nav-sep"></div>
+                    <div class="nav-label">Administration</div>
+                    <a href="{{ path('app_parametres') }}" class="nav-link {{ app.request.attributes.get('_route') == 'app_parametres' ? 'active' : '' }}">
+                        <i class="fas fa-sliders-h"></i>
+                        <span class="nav-text">Paramètres</span>
                     </a>
                     {% endif %}
                 </aside>
@@ -121,7 +128,7 @@
                             </div>
 
                             {% set notif = header_notifications() %}
-                            <div class="notif-wrap" data-controller="dropdown notifications">
+                            <div class="notif-wrap" data-controller="dropdown notifications" data-notifications-url-value="{{ path('app_notifications_mark_all_read') }}">
                                 <button class="notif-btn" data-action="click->dropdown#toggle" aria-label="Notifications">
                                     <i class="far fa-bell"></i>
                                     {% if notif.count > 0 %}
@@ -134,7 +141,7 @@
                                         <button data-action="click->notifications#markAllRead">Tout marquer comme lu</button>
                                     </div>
                                     {% for item in notif.items %}
-                                        <div class="notif-item unread">
+                                        <div class="notif-item {{ item.lu is defined and item.lu ? '' : 'unread' }}">
                                             <span class="notif-dot" style="background: {{ item.type == 'warning' ? '#E8B400' : (item.type == 'danger' ? '#E5484D' : (item.type == 'success' ? '#18A957' : '#3B82F6')) }}"></span>
                                             <div>
                                                 <div class="notif-text">{{ item.text }}</div>

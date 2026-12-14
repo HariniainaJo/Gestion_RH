@@ -8,8 +8,10 @@ use App\Repository\StagiaireRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/stagiaires')]
+#[IsGranted('ROLE_USER')]
 class StagiaireController extends AbstractController
 {
     #[Route('/', name: 'app_stagiaire_index')]
@@ -21,6 +23,7 @@ class StagiaireController extends AbstractController
     }
 
     #[Route('/new', name: 'app_stagiaire_new', methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function new(\Symfony\Component\HttpFoundation\Request $request, \Doctrine\ORM\EntityManagerInterface $entityManager): Response
     {
         $stagiaire = new Stagiaire();
@@ -40,6 +43,7 @@ class StagiaireController extends AbstractController
 
 
     #[Route('/{id}/edit', name: 'app_stagiaire_edit', methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function edit(\Symfony\Component\HttpFoundation\Request $request, Stagiaire $stagiaire, \Doctrine\ORM\EntityManagerInterface $entityManager): Response
     {
         $form = $this->createForm(\App\Form\StagiaireType::class, $stagiaire);
@@ -57,6 +61,7 @@ class StagiaireController extends AbstractController
     }
 
     #[Route('/{id}/delete', name: 'app_stagiaire_delete', methods: ['POST'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function delete(\Symfony\Component\HttpFoundation\Request $request, Stagiaire $stagiaire, \Doctrine\ORM\EntityManagerInterface $entityManager): Response
     {
         if ($this->isCsrfTokenValid('delete'.$stagiaire->getId(), $request->getPayload()->getString('_token'))) {

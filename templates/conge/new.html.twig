@@ -4,15 +4,22 @@
 {% block body %}
 <div class="card" style="max-width: 600px; margin: 0 auto;">
     <h3 style="margin-bottom: 2rem;">Nouvelle demande de congé</h3>
-    {{ form_start(form) }}
-        <div class="form-group">{{ form_label(form.employe) }}{{ form_widget(form.employe) }}</div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-            <div class="form-group">{{ form_label(form.dateDebut) }}{{ form_widget(form.dateDebut) }}</div>
-            <div class="form-group">{{ form_label(form.dateFin) }}{{ form_widget(form.dateFin) }}</div>
+
+    {% if form_errors(form) %}
+        <div class="alert alert-danger" style="margin-bottom: 1rem;">
+            {{ form_errors(form) }}
         </div>
-        <div class="form-group">{{ form_label(form.typeConge) }}{{ form_widget(form.typeConge) }}</div>
-        <div class="form-group">{{ form_label(form.motif) }}{{ form_widget(form.motif) }}</div>
-        
+    {% endif %}
+
+    {{ form_start(form) }}
+        <div class="form-group">{{ form_label(form.employe) }}{{ form_widget(form.employe) }}{{ form_errors(form.employe) }}</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">{{ form_label(form.dateDebut) }}{{ form_widget(form.dateDebut) }}{{ form_errors(form.dateDebut) }}</div>
+            <div class="form-group">{{ form_label(form.dateFin) }}{{ form_widget(form.dateFin) }}{{ form_errors(form.dateFin) }}</div>
+        </div>
+        <div class="form-group">{{ form_label(form.typeConge) }}{{ form_widget(form.typeConge) }}{{ form_errors(form.typeConge) }}</div>
+        <div class="form-group">{{ form_label(form.motif) }}{{ form_widget(form.motif) }}{{ form_errors(form.motif) }}</div>
+
         <div style="margin-top: 2rem; display: flex; gap: 1rem;">
             <button class="btn btn-primary" style="width: auto;">Envoyer la demande</button>
             <a href="{{ path('app_conge_index') }}" class="btn" style="background: var(--bg-main); width: auto;">Annuler</a>

@@ -5,12 +5,12 @@
 <div class="card" style="max-width: 500px; margin: 0 auto;">
     <h3 style="margin-bottom: 2rem;">Définir un indicateur (KPI)</h3>
     {{ form_start(form) }}
-        <div class="form-group">{{ form_label(form.nomKpi) }}{{ form_widget(form.nomKpi) }}</div>
+        <div class="form-group">{{ form_label(form.nomKpi) }}{{ form_widget(form.nomKpi) }}{{ form_errors(form.nomKpi) }}</div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-            <div class="form-group">{{ form_label(form.valeurMin) }}{{ form_widget(form.valeurMin) }}</div>
-            <div class="form-group">{{ form_label(form.valeurMax) }}{{ form_widget(form.valeurMax) }}</div>
+            <div class="form-group">{{ form_label(form.valeurMin) }}{{ form_widget(form.valeurMin) }}{{ form_errors(form.valeurMin) }}</div>
+            <div class="form-group">{{ form_label(form.valeurMax) }}{{ form_widget(form.valeurMax) }}{{ form_errors(form.valeurMax) }}</div>
         </div>
-        <div class="form-group">{{ form_label(form.description) }}{{ form_widget(form.description) }}</div>
+        <div class="form-group">{{ form_label(form.description) }}{{ form_widget(form.description) }}{{ form_errors(form.description) }}</div>
         
         <div style="margin-top: 2rem; display: flex; gap: 1rem;">
             <button class="btn btn-primary" style="width: auto;">Enregistrer</button>

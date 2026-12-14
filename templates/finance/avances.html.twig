@@ -61,7 +61,7 @@
                             </span>
                         </td>
                         <td>
-                            {% if avance.statut == 'EN_ATTENTE' %}
+                            {% if is_granted('ROLE_ADMIN') and avance.statut == 'EN_ATTENTE' %}
                                 <div style="display: flex; gap: 0.5rem;">
                                     <a href="{{ path('app_finance_avance_edit', {'id': avance.id}) }}" class="btn" style="background: var(--bg-main); padding: 0.4rem; border-radius: 6px; color: var(--blue);" title="Modifier">
                                         <i class="fas fa-edit fa-xs"></i>
