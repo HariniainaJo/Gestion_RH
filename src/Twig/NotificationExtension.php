@@ -48,6 +48,7 @@ class NotificationExtension extends AbstractExtension
             return [
                 'items' => $items,
                 'count' => $this->notificationRepo->countUnreadForUser($user),
+                'dismissible' => true,
             ];
         }
 
@@ -83,6 +84,7 @@ class NotificationExtension extends AbstractExtension
         return [
             'items' => array_slice($items, 0, 6),
             'count' => count($items),
+            'dismissible' => false,
         ];
     }
 

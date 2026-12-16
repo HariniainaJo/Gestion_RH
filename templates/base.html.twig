@@ -137,11 +137,13 @@
                                 </button>
                                 <div class="notif-dropdown" data-dropdown-target="menu">
                                     <div class="notif-head">
-                                        <b>Notifications</b>
-                                        <button data-action="click->notifications#markAllRead">Tout marquer comme lu</button>
+                                        <b>{{ notif.dismissible ? 'Notifications' : 'À traiter' }}</b>
+                                        {% if notif.dismissible %}
+                                            <button data-action="click->notifications#markAllRead">Tout marquer comme lu</button>
+                                        {% endif %}
                                     </div>
                                     {% for item in notif.items %}
-                                        <div class="notif-item {{ item.lu is defined and item.lu ? '' : 'unread' }}">
+                                        <div class="notif-item {{ notif.dismissible and item.lu ? '' : 'unread' }}">
                                             <span class="notif-dot" style="background: {{ item.type == 'warning' ? '#E8B400' : (item.type == 'danger' ? '#E5484D' : (item.type == 'success' ? '#18A957' : '#3B82F6')) }}"></span>
                                             <div>
                                                 <div class="notif-text">{{ item.text }}</div>
@@ -151,6 +153,9 @@
                                     {% else %}
                                         <div class="notif-empty">Rien à signaler pour le moment</div>
                                     {% endfor %}
+                                    {% if not notif.dismissible and notif.items|length > 0 %}
+                                        <div class="notif-empty" style="font-style: italic;">Ces éléments restent affichés tant qu'ils n'ont pas été traités (validés ou refusés).</div>
+                                    {% endif %}
                                 </div>
                             </div>
 

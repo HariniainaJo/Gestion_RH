@@ -33,6 +33,12 @@ security:
         # - { path: ^/admin, roles: ROLE_ADMIN }
         # - { path: ^/profile, roles: ROLE_USER }
 
+    # ROLE_RH obtient automatiquement tout ce que ROLE_ADMIN autorise (IsGranted, is_granted en Twig).
+    # Seule exception : désigner un employé comme RH reste réservé au vrai ROLE_ADMIN
+    # (vérifié explicitement sur les rôles bruts de l'utilisateur, qui ne sont pas étendus par cette hiérarchie).
+    role_hierarchy:
+        ROLE_RH: ROLE_ADMIN
+
 when@test:
     security:
         password_hashers:

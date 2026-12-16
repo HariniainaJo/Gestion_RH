@@ -7,6 +7,7 @@ use App\Entity\Poste;
 use App\Entity\Utilisateur;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
@@ -29,7 +30,10 @@ class EmployeType extends AbstractType
             ->add('dateNaissance', DateType::class, [
                 'widget' => 'single_text',
                 'format' => 'yyyy-MM-dd',
-                'attr' => ['class' => 'form-input']
+                'attr' => [
+                    'class' => 'form-input',
+                    'max' => (new \DateTime())->modify('-18 years')->format('Y-m-d'),
+                ]
             ])
             ->add('adresse', TextareaType::class, [
                 'attr' => ['class' => 'form-input', 'rows' => 2]
@@ -52,7 +56,10 @@ class EmployeType extends AbstractType
             ->add('dateEmbauche', DateType::class, [
                 'widget' => 'single_text',
                 'format' => 'yyyy-MM-dd',
-                'attr' => ['class' => 'form-input']
+                'attr' => [
+                    'class' => 'form-input',
+                    'min' => '2025-12-01',
+                ]
             ])
             ->add('statut', ChoiceType::class, [
                 'choices' => [
@@ -68,6 +75,33 @@ class EmployeType extends AbstractType
                 'choice_label' => 'libelle',
                 'attr' => ['class' => 'form-input']
             ])
+            ->add('username', TextType::class, [
+                'mapped' => false,
+                'label' => 'Identifiant de connexion',
+                'attr' => ['class' => 'form-input', 'placeholder' => 'identifiant de connexion']
+            ])
+            ->add('motDePasse', TextType::class, [
+                'mapped' => false,
+                'required' => false,
+                'label' => 'Mot de passe',
+                'attr' => [
+                    'class' => 'form-input',
+                    'placeholder' => 'Laisser vide pour générer un mot de passe automatiquement',
+                    'data-controller' => 'password-generator',
+                    'data-password-generator-target' => 'input',
+                ]
+            ])
+        ;
+
+        if ($options['allow_rh_toggle']) {
+            $builder->add('isRh', CheckboxType::class, [
+                'mapped' => false,
+                'required' => false,
+                'label' => 'Désigner cet employé comme RH (mêmes droits qu\'un administrateur)',
+            ]);
+        }
+
+        $builder
             ->add('photoProfilFile', \Symfony\Component\Form\Extension\Core\Type\FileType::class, [
                 'label' => 'Photo de profil (Image)',
                 'mapped' => false,
@@ -94,6 +128,8 @@ class EmployeType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => Employe::class,
+            'allow_rh_toggle' => false,
         ]);
+        $resolver->setAllowedTypes('allow_rh_toggle', 'bool');
     }
 }

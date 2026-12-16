@@ -28,7 +28,7 @@ class FinanceVoter extends Voter
 
         $roles = $user->getRoles();
 
-        if (in_array('ROLE_ADMIN', $roles) || in_array('ROLE_HR', $roles)) {
+        if (in_array('ROLE_ADMIN', $roles) || in_array('ROLE_RH', $roles)) {
             return true;
         }
 
