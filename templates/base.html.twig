@@ -37,10 +37,12 @@
                     <img src="{{ asset('images/zanova-logo.png') }}" alt="ZANOVA" class="brand-mark">
                     <div class="brand-tag">ZANOVA<br>GRH</div>
 
+                    {% if is_granted('ROLE_ADMIN') %}
                     <a href="{{ path('app_dashboard') }}" class="nav-link {{ app.request.attributes.get('_route') == 'app_dashboard' ? 'active' : '' }}">
                         <i class="fas fa-chart-pie"></i>
                         <span class="nav-text">Tableau<br>de bord</span>
                     </a>
+                    {% endif %}
 
                     <div class="nav-label">Organisation</div>
                     <a href="{{ path('app_structure_index') }}" class="nav-link {{ app.request.attributes.get('_route') == 'app_structure_index' ? 'active' : '' }}">
